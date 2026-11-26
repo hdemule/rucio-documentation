@@ -12,6 +12,11 @@ whatever scopes the account owns.
 RBAC is disabled by default. While it is disabled, with the generic permission policy,
 Rucio behaves as it does without RBAC: roles can be defined, but grant nothing.
 
+:::warning
+RBAC does not support multi-VO instances: roles and their permissions are shared by the whole instance,
+whatever the VO of the accounts holding them.
+:::
+
 ## Enabling RBAC
 
 RBAC is enabled with the `enabled` option of the `rbac` section, either in `rucio.cfg`:
@@ -45,7 +50,7 @@ A role has a name, an optional description and two flags:
 
 A role still assigned to accounts can only be deleted with `force`, which also removes it from these accounts and drops its permissions.
 
-The `admin` role is reserved. It is created with the database schema, is always locked and not assignable,
+The `admin` role is reserved. It is created with the database schema, not assignable, is always locked,
 and can neither be deleted nor be granted permissions: only its `assignable` flag can be changed.
 While RBAC is enabled, an account holding the `admin` role is an admin, as is an account with the `admin` account attribute.
 The attribute keeps working, so enabling RBAC demotes no admin.
