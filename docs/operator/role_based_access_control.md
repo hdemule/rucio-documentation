@@ -302,7 +302,7 @@ See the [REST API documentation](https://rucio.cern.ch/documentation/html/rest_a
 | `DELETE /roles/<role>/accounts/<account>` | Remove a role from an account, with `force` if the role is not assignable.                   |
 | `GET /roles/accounts/<account>`           | List the roles of an account, `@me` for the caller. With `detail`, also their permissions.   |
 | `PUT /roles/accounts/<account>`           | Synchronise the roles of an account with an identity provider, see below.                    |
-| `DELETE /roles/accounts/expired`          | Remove the expired assignments of every account. With `dry_run`, only report them.        |
+| `DELETE /roles/accounts/expired`          | Remove the expired assignments of every account. With `dry_run`, only report them.           |
 
 A DID permission is given as its pattern and the list of its operations, possibly empty for `---`:
 
